@@ -5,9 +5,6 @@ def main():
 	clear()
 	while True:
 			farm.plant_pumpkin()
-			#move(North)
-			#move(East)
-		
-				
+					
 if __name__ == "__main__":
 	main()

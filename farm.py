@@ -17,14 +17,18 @@ def plant_grass():
 		plant(Entities.Grass)
 		
 def plant_pumpkin():
-	pumpkin_area = (get_world_size()) // 2
-	pumpkin_counts = pumpkin_area
+	pumpkin_area = get_world_size() // 2
+	total_pumpkins = pumpkin_area * pumpkin_area
 	
-	for col in range(get_world_size()):    
-		for row in range(get_world_size()):
-			if get_ground_type() != Entities.Pumpkin and pumpkin_counts != 0:
+	for row in range(get_world_size()):
+		pumpkin_inline = 0
+
+		for col in range(get_world_size()):
+			if pumpkin_inline < pumpkin_area and get_ground_type() != Entities.Pumpkin and total_pumpkins > 0:
 				utils.check_tilled_soil(get_ground_type())
 				plant(Entities.Pumpkin)
-				pumpkin_counts -= 1
+				pumpkin_inline += 1
+				total_pumpkins -= 1
+				
 			move(East)
-		move(North) 
+		move(North)
